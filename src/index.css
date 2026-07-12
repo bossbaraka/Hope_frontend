@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@300;400;500;700&family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cairo", "Inter", sans-serif;
+  --font-body-ar: "Tajawal", "Cairo", sans-serif;
+  --font-body-en: "Inter", sans-serif;
+
+  --color-primary: #0057D9;
+  --color-primary-dark: #003D9E;
+  --color-primary-light: #E8F0FE;
+  --color-secondary: #1E293B;
+  --color-success: #16A34A;
+  --color-hope: #F59E0B;
+  --color-danger: #DC2626;
+  --color-bg: #F8FAFC;
+  --color-card: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body-en);
+  background-color: #F8FAFC;
+  color: #1E293B;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-body-ar);
+}
+
+.dark body {
+  background-color: #0B1220;
+  color: #E2E8F0;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Hope bar - signature progress element */
+.hope-bar-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.08);
+  overflow: hidden;
+}
+.dark .hope-bar-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+.hope-bar-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #F59E0B 0%, #FBBF24 100%);
+  box-shadow: 0 0 12px 1px rgba(245, 158, 11, 0.55);
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hope-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -3px;
+  width: 10px;
+  height: 10px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: #FEF3C7;
+  box-shadow: 0 0 8px 3px rgba(251, 191, 36, 0.9);
+  animation: flicker 1.8s ease-in-out infinite;
+}
+html[dir="rtl"] .hope-bar-fill::after {
+  right: auto;
+  left: -3px;
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
+  50% { opacity: 0.6; transform: translateY(-50%) scale(0.8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hope-bar-fill::after { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+::selection {
+  background: #F59E0B;
+  color: #1E293B;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.dark .glass {
+  background: rgba(17, 24, 39, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
