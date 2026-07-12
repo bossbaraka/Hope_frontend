@@ -5,7 +5,6 @@ const AppContext = createContext(null)
 
 export function AppProvider({ children }) {
   const [lang, setLang] = useState(() => localStorage.getItem('hope-lang') || 'ar')
-  const [theme, setTheme] = useState(() => localStorage.getItem('hope-theme') || 'light')
 
   useEffect(() => {
     const dir = translations[lang].dir
@@ -15,17 +14,16 @@ export function AppProvider({ children }) {
   }, [lang])
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark')
-    localStorage.setItem('hope-theme', theme)
-  }, [theme])
+    // Dark mode only — always on.
+    document.documentElement.classList.add('dark')
+  }, [])
 
   const toggleLang = () => setLang((l) => (l === 'ar' ? 'en' : 'ar'))
-  const toggleTheme = () => setTheme((t) => (t === 'light' ? 'dark' : 'light'))
 
   const t = translations[lang]
 
   return (
-    <AppContext.Provider value={{ lang, setLang, toggleLang, theme, toggleTheme, t }}>
+    <AppContext.Provider value={{ lang, setLang, toggleLang, t }}>
       {children}
     </AppContext.Provider>
   )

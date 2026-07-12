@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { HiOutlineSun, HiOutlineMoon, HiOutlineMenu, HiOutlineX, HiOutlineGlobeAlt } from 'react-icons/hi'
+import { HiOutlineMenu, HiOutlineX, HiOutlineGlobeAlt } from 'react-icons/hi'
 import { useApp } from '../context/AppContext'
 
 export default function Navbar() {
-  const { t, lang, toggleLang, theme, toggleTheme } = useApp()
+  const { t, lang, toggleLang } = useApp()
   const [open, setOpen] = useState(false)
 
   const links = [
@@ -47,13 +47,6 @@ export default function Navbar() {
           >
             <HiOutlineGlobeAlt className="h-4 w-4" />
             {lang === 'ar' ? 'EN' : 'ع'}
-          </button>
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-[--color-secondary] hover:border-[--color-primary] hover:text-[--color-primary] dark:border-slate-700 dark:text-slate-300"
-          >
-            {theme === 'light' ? <HiOutlineMoon className="h-4 w-4" /> : <HiOutlineSun className="h-4 w-4" />}
           </button>
           <Link
             to="/donate"
